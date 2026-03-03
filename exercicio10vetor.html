@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 10 - Alunos Aprovados</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        input { margin: 5px; width: 80px; }
+        button { margin-top: 10px; padding: 5px 10px; }
+        #resultado { margin-top: 15px; font-weight: bold; color: darkgreen; }
+    </style>
+</head>
+<body>
+    <h2>Digite as notas de 8 alunos:</h2>
+    <input type="number" id="nota1" step="0.1"><br>
+    <input type="number" id="nota2" step="0.1"><br>
+    <input type="number" id="nota3" step="0.1"><br>
+    <input type="number" id="nota4" step="0.1"><br>
+    <input type="number" id="nota5" step="0.1"><br>
+    <input type="number" id="nota6" step="0.1"><br>
+    <input type="number" id="nota7" step="0.1"><br>
+    <input type="number" id="nota8" step="0.1"><br>
+    <button onclick="contarAprovados()">Verificar Aprovados</button>
+
+    <div id="resultado"></div>
+
+    <script>
+        function contarAprovados() {
+            let notas = [];
+            let aprovados = 0;
+
+            for (let i = 1; i <= 8; i++) {
+                let valor = Number(document.getElementById("nota" + i).value);
+                notas.push(valor);
+                if (valor >= 7.0) {
+                    aprovados++;
+                }
+            }
+
+            document.getElementById("resultado").innerText = 
+                "Notas digitadas: " + notas.join(", ") + 
+                "\nQuantidade de alunos aprovados: " + aprovados;
+        }
+    </script>
+</body>
+</html>

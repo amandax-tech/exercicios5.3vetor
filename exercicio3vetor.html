@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 3 - Apenas os Pares</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        input { margin: 5px; width: 80px; }
+        button { margin-top: 10px; padding: 5px 10px; }
+        #resultado { margin-top: 15px; font-weight: bold; color: darkblue; }
+    </style>
+</head>
+<body>
+    <h2>Digite 8 números:</h2>
+    <input type="number" id="num1"><br>
+    <input type="number" id="num2"><br>
+    <input type="number" id="num3"><br>
+    <input type="number" id="num4"><br>
+    <input type="number" id="num5"><br>
+    <input type="number" id="num6"><br>
+    <input type="number" id="num7"><br>
+    <input type="number" id="num8"><br>
+    <button onclick="mostrarPares()">Mostrar Pares</button>
+
+    <div id="resultado"></div>
+
+    <script>
+        function mostrarPares() {
+            let vetor = [];
+            let pares = [];
+
+            for (let i = 1; i <= 8; i++) {
+                let valor = Number(document.getElementById("num" + i).value);
+                vetor.push(valor);
+                if (valor % 2 === 0) {
+                    pares.push(valor);
+                }
+            }
+
+            document.getElementById("resultado").innerText = 
+                "Números digitados: " + vetor.join(", ") + 
+                "\nNúmeros pares: " + (pares.length > 0 ? pares.join(", ") : "Nenhum número par encontrado");
+        }
+    </script>
+</body>
+</html>

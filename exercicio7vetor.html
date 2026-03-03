@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 7 - Procurando um Número</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        input { margin: 5px; width: 100px; }
+        button { margin-top: 10px; padding: 5px 10px; }
+        #resultado { margin-top: 15px; font-weight: bold; color: darkgreen; }
+    </style>
+</head>
+<body>
+    <h2>Digite 10 números:</h2>
+    <div id="inputs"></div>
+
+    <h3>Digite o número que deseja buscar:</h3>
+    <input type="number" id="busca"><br>
+    <button onclick="procurarNumero()">Procurar</button>
+
+    <div id="resultado"></div>
+
+    <script>
+        // Cria 10 inputs automaticamente dentro da div "inputs"
+        for (let i = 1; i <= 10; i++) {
+            document.getElementById("inputs").innerHTML += 
+                '<input type="number" id="num' + i + '"><br>';
+        }
+
+        function procurarNumero() {
+            let vetor = [];
+            let numeroBusca = Number(document.getElementById("busca").value);
+            let encontrado = false;
+
+            // Preenche o vetor e verifica se o número está presente
+            for (let i = 1; i <= 10; i++) {
+                let valor = Number(document.getElementById("num" + i).value);
+                vetor.push(valor);
+                if (valor === numeroBusca) {
+                    encontrado = true;
+                }
+            }
+
+            // Exibe o resultado
+            document.getElementById("resultado").innerText = 
+                "Números digitados: " + vetor.join(", ") + 
+                "\nNúmero " + numeroBusca + (encontrado ? " encontrado no vetor!" : " não está no vetor.");
+        }
+    </script>
+</body>
+</html>

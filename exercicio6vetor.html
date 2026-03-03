@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 6 - Contando Ímpares</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        input { margin: 5px; width: 80px; }
+        button { margin-top: 10px; padding: 5px 10px; }
+        #resultado { margin-top: 15px; font-weight: bold; color: darkblue; }
+    </style>
+</head>
+<body>
+    <h2>Digite 10 números:</h2>
+    <!-- Aqui é onde os inputs serão criados -->
+    <div id="inputs"></div>
+    <button onclick="contarImpares()">Contar Ímpares</button>
+
+    <div id="resultado"></div>
+
+    <script>
+        // Cria 10 inputs automaticamente dentro da div "inputs"
+        for (let i = 1; i <= 10; i++) {
+            document.getElementById("inputs").innerHTML += 
+                '<input type="number" id="num' + i + '"><br>';
+        }
+
+        function contarImpares() {
+            let vetor = [];
+            let impares = 0;
+
+            for (let i = 1; i <= 10; i++) {
+                let valor = Number(document.getElementById("num" + i).value);
+                vetor.push(valor);
+                if (valor % 2 !== 0) {
+                    impares++;
+                }
+            }
+
+            document.getElementById("resultado").innerText = 
+                "Números digitados: " + vetor.join(", ") + 
+                "\nQuantidade de ímpares: " + impares;
+        }
+    </script>
+</body>
+</html>

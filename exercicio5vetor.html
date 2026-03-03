@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 5 - Média da Turma</title>
+</head>
+<body>
+    <h2>Digite as notas de 5 alunos:</h2>
+    <input type="number" id="nota1"><br>
+    <input type="number" id="nota2"><br>
+    <input type="number" id="nota3"><br>
+    <input type="number" id="nota4"><br>
+    <input type="number" id="nota5"><br>
+    <button onclick="calcularMedia()">Calcular Média</button>
+
+    <div id="resultado"></div>
+
+    <script>
+        function calcularMedia() {
+            let notas = [];
+            let soma = 0;
+
+            for (let i = 1; i <= 5; i++) {
+                let valor = Number(document.getElementById("nota" + i).value);
+                notas.push(valor);
+                soma += valor;
+            }
+
+            let media = soma / notas.length;
+            document.getElementById("resultado").innerText = 
+                "Notas: " + notas.join(", ") + "\nMédia da turma: " + media.toFixed(2);
+        }
+    </script>
+</body>
+</html>

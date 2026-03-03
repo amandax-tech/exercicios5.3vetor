@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 8 - Nomes com A</title>
+</head>
+<body>
+    <h2>Digite 5 nomes:</h2>
+    <input type="text" id="nome1"><br>
+    <input type="text" id="nome2"><br>
+    <input type="text" id="nome3"><br>
+    <input type="text" id="nome4"><br>
+    <input type="text" id="nome5"><br>
+    <button onclick="mostrarNomesA()">Mostrar Nomes com A</button>
+
+    <div id="resultado"></div>
+
+    <script>
+        function mostrarNomesA() {
+            let nomes = [];
+            let nomesComA = [];
+
+            for (let i = 1; i <= 5; i++) {
+                let nome = document.getElementById("nome" + i).value;
+                nomes.push(nome);
+                if (nome.charAt(0).toUpperCase() === "A") {
+                    nomesComA.push(nome);
+                }
+            }
+
+            document.getElementById("resultado").innerText = 
+                "Nomes digitados: " + nomes.join(", ") + 
+                "\nNomes que começam com A: " + (nomesComA.length > 0 ? nomesComA.join(", ") : "Nenhum encontrado");
+        }
+    </script>
+</body>
+</html>
